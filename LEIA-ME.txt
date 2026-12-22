@@ -1,103 +1,60 @@
-ADEGA SANTA INÊS — DELIVERY V2.0
+ADEGA SANTA INÊS — DELIVERY V3.7
 
-PUBLICAÇÃO
-1. Extraia todo o conteúdo deste ZIP.
-2. Envie index.html, a pasta assets e .nojekyll para a raiz do repositório GitHub.
-3. Em Settings > Pages, selecione Deploy from a branch, main, /(root).
-4. Não renomeie nem mova a pasta assets/imagens.
+ATUALIZAÇÃO TÉCNICA SOBRE A V3.6
+- Corrigida a estrutura das imagens: os arquivos WebP agora ficam em assets/imagens/, caminho já utilizado pelo catálogo.
+- Corrigido o cache do PWA com nova identificação de cache, para que instalações existentes descartem o cache antigo e baixem os arquivos corretos.
+- Conferidos os caminhos do catálogo, do pré-cache, dos ícones e do manifesto.
+- README e este guia atualizados para refletir a versão e o funcionamento real.
+- Nenhum produto, preço, status de ativação ou configuração comercial do catálogo foi alterado.
 
-A versão contém o catálogo e as funcionalidades da V2.0, com imagens locais separadas e sem dependência de URLs externas para as fotos incorporadas.
-O envio de pedidos pelo WhatsApp, consulta de CEP e demais serviços externos requerem internet. Pix e integração com gestão dependem da configuração definitiva. Não inclui o sistema de gestão ou backend.
+PUBLICAÇÃO NO GITHUB PAGES
+1. Extraia o ZIP.
+2. Abra a pasta delivey-main.
+3. Envie TODO o conteúdo dessa pasta para a raiz do repositório GitHub (main /). Não envie a pasta delivey-main como uma subpasta.
+4. Confirme que index.html, README.md, LEIA-ME.txt, manifest.webmanifest e sw.js estão na raiz publicada, e que assets/imagens/ e icons/ são pastas.
+5. No GitHub, entre em Settings > Pages.
+6. Em Build and deployment, selecione Deploy from a branch, branch main, pasta /(root), e salve.
+7. Aguarde a publicação e abra o endereço HTTPS do GitHub Pages.
 
-PENDÊNCIAS DE FOTOS
-- Funky Dry Gin Coco e Açaí
-- Pepsi
-- Guaraná Antarctica
-- Red Bull
-- Monster
-- Baly
-- Vibe
-- Pink Moon
-- Fardo Skol: imagem provisória.
-Outras fotos ilustrativas e diferenças de volume/quantidade permanecem sinalizadas conforme a V2.0.
+ATENÇÃO À ESTRUTURA
+- As 147 imagens WebP devem permanecer dentro de assets/imagens/.
+- Não renomeie nem mova arquivos individuais dessa pasta.
+- Os ícones do aplicativo ficam em icons/.
+- Não remova sw.js nem manifest.webmanifest se quiser manter a instalação PWA.
 
-V2.1
-- Texto de foto ausente alterado para "Foto em breve".
+FUNCIONALIDADES PRESENTES
+- Catálogo local com 161 registros.
+- Busca e navegação por categorias.
+- Carrinho com persistência local no navegador.
+- Opções de sabor para itens que possuem variantes e opções de gelo/Red Bull nos combos de whisky.
+- Checkout para entrega ou retirada.
+- Taxa de entrega atualmente configurada em R$ 5,00.
+- Consulta de CEP via ViaCEP, com preenchimento de rua, bairro e cidade/UF; o cliente pode revisar e completar o endereço.
+- Resumo do pedido, observações e encaminhamento para o WhatsApp da adega.
+- Confirmação de idade no checkout quando o carrinho contém produtos tratados pelo código como alcoólicos. Essa confirmação no site não substitui conferência de documento na entrega.
+- PWA instalável por HTTPS. O service worker faz cache do catálogo e dos arquivos locais; o primeiro carregamento/instalação exige internet.
 
-V2.2
-- Variações Monster (Ultra Violet, Absolutely Zero, Mango Loco) e Red Bull (Sugarfree, Tropical, Melancia, Morango e Pêssego) cadastradas como inativas, sem preço e sem foto. Ativar apenas após preço e imagem confirmados.
+CONFIGURAÇÕES COMERCIAIS NO CÓDIGO
+As configurações públicas ficam no objeto window.STORE, no início do primeiro script do index.html. Revise antes de publicar:
+- WhatsApp e Instagram da adega.
+- Taxa de entrega, endereço, área e horário de atendimento.
+- acceptingOrders para pausar/retomar pedidos.
+- pixKey e pixName permanecem vazios nesta entrega. Não configure Pix sem confirmação expressa da adega.
 
-V2.3
-- Fotos aplicadas: Pepsi, Guaraná Antarctica, Red Bull (original e variações), Monster (original e variações), Baly 2L, Vibe (original e variações), Pink Moon, Eternity Coco e Açaí (p023), Sukita (limão e uva).
-- Fotos das bordas tratadas: fundo branco, recorte e margem uniforme.
-- Ilustrativas (trocar por packshot): Vibe original (mockup), Pink Moon (ambiente), Monster Ultra branca (marca d'água da loja).
-- Sem preço (inativas até cadastro): variações Red Bull, Monster, Vibe, Sukita limão/uva e Eternity Coco e Açaí (p023).
-- Pendente: fardo Skol (foto provisória).
-- Possível duplicata: p023 (Funky Dry Gin Coco e Açaí) e p089 (Eternity Gin Coco e Açaí).
+LIMITES ATUAIS — NÃO CONFUNDIR COM FUNCIONALIDADES IMPLEMENTADAS
+- Não existe painel de gestão/PDV nesta aplicação.
+- Não existe backend, banco de dados de pedidos, sincronização de estoque ou integração ativa com Supabase/Adega Gestão.
+- catalogEndpoint está vazio e não é consumido pelo código atual; é somente um campo reservado.
+- Pedidos são montados no navegador e encaminhados ao WhatsApp. O site não registra o pedido em uma base central.
+- A taxa é fixa; não há cálculo automático por distância ou CEP. A área de atendimento deve ser confirmada pela equipe no WhatsApp.
+- ViaCEP e WhatsApp exigem internet. O catálogo pode abrir do cache, mas serviços externos não funcionam offline.
+- Pix não está configurado. Não há confirmação automática de pagamento.
+- Cigarros e tabacos continuam desativados. Não reative antes de implementar controles de idade apropriados e validar os requisitos legais.
 
-V2.4
-- Monster: R$ 9 em todas as variações. Ultra Violet, Absolutely Zero e Mango Loco ativas.
-- Monster Ultra branca com preço R$ 9, mantida inativa até packshot sem marca d'água.
+SEGURANÇA
+Nunca coloque senha, token privado, chave service_role do Supabase, credencial de painel ou segredo de API no frontend. Arquivos publicados no GitHub Pages são acessíveis publicamente. A futura integração deve usar backend/API, autenticação, autorização e validação de pedidos no servidor. Consulte INTEGRACAO-FUTURA.md.
 
-V2.5
-- Categoria "Combos premium" renomeada para "Combos de whisky".
-- Banners de combos aplicados: Jack Daniel's Old No. 7, Johnnie Walker Red, Black, Double Black e Gold, Buchanan's 12, Ballantine's, Jim Beam.
-- Composição dos combos com banner: 1 garrafa + 4 Red Bull 250 ml + 4 gelos (2 coco e 2 maracujá). Jack Daniel's Old No. 7: 4 gelos de coco.
-- White Horse: sem banner, mantém a foto atual e segue como "a confirmar".
-- Novos combos sem preço (inativos): Maker's Mark, Gentleman Jack, Jack Daniel's Blackberry, Jack Daniel's Honey, Jack Daniel's Fire, Jameson.
-
-V2.6
-- White Horse: banner aplicado. Composição confirmada: 1 garrafa + 4 Red Bull 250 ml + 4 gelos (2 coco e 2 maracujá).
-
-V2.7
-- Combos de whisky: cliente escolhe o gelo (2 coco + 2 maracujá, 4 de coco ou 4 de maracujá) e o Red Bull (Original, Sugarfree, Tropical, Melancia ou Morango e Pêssego).
-- As opções aparecem no carrinho e no pedido enviado pelo WhatsApp.
-- Opções configuradas em COMBO_OPTS, no início do script.
-
-V2.8
-- Fotos dos combos de whisky marcadas como "Foto ilustrativa".
-- Escolha de gelo e Red Bull não altera o preço do combo.
-
-V2.9 (PWA)
-- manifest.webmanifest, ícones em icons/ e sw.js (cache offline do catálogo).
-- Botão "Instalar app" aparece no cabeçalho quando o navegador permite instalar.
-- Precisa de HTTPS (GitHub Pages já atende). Não funciona no link de visualização do claude.ai.
-- Para publicar uma nova versão, o sw.js muda sozinho quando o index.html muda.
-
-V3.0 (interações)
-- Finalizar pedido: segurar o botão por ~1 segundo; o próprio botão vira barra de progresso (evita envio por engano). Teclado: Enter/Espaço segurados.
-- Sacola e formulário abrem com animação de aba subindo.
-- Fotos dos produtos aparecem com efeito de revelação ao carregar.
-- Busca no celular começa como lupa e expande ao toque.
-
-V3.1 (tabacaria e salgadinhos)
-- Novas categorias: Cigarros, Tabacaria e Salgadinhos. 28 produtos adicionados (p096 a p123), todos ativos com preço da tabela.
-- Tabacaria tem subgrupos no detalhe: Sedas, Tabacos e Piteiras.
-- Sem fotos: aparecem com ícone padrão.
-- Verificação de idade: ainda não implementada. Será feita no final do processo, conforme combinado.
-
-V3.2 (fotos de tabacaria e salgadinhos)
-- Fotos aplicadas: Seda Zomo, Seda Sadhu longa, Seda Acrema (versão branca), Seda Papelito (tradicional), Seda OCB, Piteira X-Large Guru, Piteira Papelito longa (ilustrativa: foto de Mega Longa), Piteira Mega Large Sadhu, Piteira Tonabe pequena (ilustrativa: foto de Extra Large), Salgadinho Fofura e Torcida.
-- Salgadinhos com escolha de sabor: Fofura (Queijo, Presunto, Cebola, Churrasco); Torcida (Camarão com pimenta, Costelinha com limão, Pimenta mexicana, Bacon, Cebola, Churrasco, Vinagrete).
-- Tabacos continuam sem foto.
-- Verificação de idade ainda pendente.
-
-V3.3
-- Cigarros: sem foto ilustrativa. Cada item mostra apenas a inicial da marca (ex.: M de Marlboro) em um bloco escuro.
-
-V3.4
-- Cigarros desativados: somem do catálogo e da busca, mas continuam no código. Para reativar, mudar active para true em cada item da categoria Cigarros, depois da verificação de idade e da validação jurídica.
-
-V3.5
-- Tabacos (Onix, ZGY, Sense, OCB, Tabaco Acrema, Santorini, Amsterdam, Tô na Mão, TA) desativados, pelo mesmo motivo dos cigarros. Sedas e piteiras continuam ativas.
-- Para reativar: mudar active para true nesses itens, depois da verificação de idade e da validação jurídica.
-
-VERSAO FINAL (v3.5)
-- Pendências de preço listadas no chat (42 itens). Ativar cada um após cadastrar preço e foto.
-- Cigarros e tabacos desativados até a verificação de idade e a validação jurídica.
-- Verificação de idade: pendente.
-- PWA: instalável no GitHub Pages (HTTPS). Não funciona no link de prévia.
-- Pix, Supabase e regras de entrega: pendentes (dados do cliente).
-
-V3.6
-- Service worker atualizado para a versão atual (cache novo, o celular recebe o catálogo novo).
+HISTÓRICO DE VERSÕES
+V2.0 a V3.5 — histórico de catálogo, imagens, categorias, combos, PWA e interações mantido conforme o registro anterior do projeto.
+V3.6 — atualização do service worker para renovar o cache do catálogo.
+V3.7 — correção da pasta de imagens para corresponder aos caminhos do catálogo e do pré-cache; atualização do identificador do cache; documentação de publicação, limites e segurança.
